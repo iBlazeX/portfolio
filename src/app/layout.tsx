@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Archive - iBlaze",
+  title: "Archive | iBlaze",
   description:
     "The engineering archive of Shubham Kumar (iBlaze), a software engineer working across systems programming, cloud, robotics, and backend development.",
   keywords: [
