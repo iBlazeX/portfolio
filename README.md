@@ -1,8 +1,7 @@
 # ARCHIVE 
 
-A premium, **game-menu-style** portfolio. Not a scrolling site — a theatrical,
-navigable interface you drive like a game main menu. Built with Next.js 16
-(App Router), TypeScript (strict), Tailwind CSS v4, Framer Motion, Radix, and cmdk.
+A premium, software-inspired interface portfolio. A theatrical, navigable interface you drive like a game main menu. 
+Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, Framer Motion, Radix, and cmdk.
 
 Design language: the kinetic composition and dramatic selection of _Persona 5 Royal_,
 the cool cyan editorial calm of _Persona 3 Reload_, and the glowing, layered geometry
