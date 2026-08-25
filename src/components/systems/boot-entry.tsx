@@ -58,7 +58,7 @@ export function BootEntry() {
           <div className="w-[min(90vw,520px)] font-mono text-xs">
             <div className="mb-6 flex items-center gap-3 text-red">
               <span className="h-2 w-2 rounded-full bg-red" />
-              {PROFILE.appName.toUpperCase()} · ENGINEERING PORTFOLIO
+              {PROFILE.codename.toUpperCase()} · PORTFOLIO
             </div>
             <ul className="space-y-1.5">
               {BOOT_LINES.slice(0, line).map((l, i) => (
