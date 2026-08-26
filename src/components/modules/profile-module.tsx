@@ -12,7 +12,8 @@ import { riseItem } from "@/lib/motion";
 import { useApp } from "@/lib/app-state";
 
 export function ProfileModule() {
-  const { setModule } = useApp();
+	const { setModule } = useApp();
+  const [firstName, ...lastName] = PROFILE.name.split(" ");
   return (
     <ModuleFrame>
       <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[1.35fr_1fr]">
@@ -23,8 +24,11 @@ export function ProfileModule() {
               {PROFILE.statusLabel}
             </StatusPill>
           </div>
-          <SectionTitle>{PROFILE.name}</SectionTitle>
-          <div className="mt-4 font-mono text-xs uppercase tracking-[0.3em] text-red">
+          <SectionTitle className="[&_h1]:leading-[0.96] sm:[&_h1]:leading-[0.86]">
+            <span className="block sm:inline">{firstName}</span>{" "}
+            <span className="block sm:inline">{lastName.join(" ")}</span>
+					</SectionTitle>
+					<div className="mt-4 font-mono text-xs uppercase tracking-[0.3em] text-red">
             {PROFILE.role}
           </div>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-secondary">
