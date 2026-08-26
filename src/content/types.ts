@@ -28,7 +28,7 @@ export interface Project {
   description: string;
   stack: string[];
   accent: AccentKey;
-  status: "shipped" | "active" | "archived" | "learning";
+  status: "completed" | "active" | "archived" | "learning";
   metrics?: { label: string; value: string }[];
   links?: { label: string; href: string }[];
 }

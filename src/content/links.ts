@@ -4,7 +4,7 @@ export const CONTACT = {
   email: "iblaze.x1z@gmail.com",
   handle: "iBlaze",
   description:
-    "Whether it's systems programming, robotics, cloud computing, or collaborating on interesting projects — feel free to reach out.",
+    "Whether it's systems programming, robotics, cloud computing, or collaborating on interesting projects, feel free to reach out.",
   signoff: "End of transmission.",
 } as const;
 
@@ -17,7 +17,7 @@ export const CHANNELS = [
   },
   {
     label: "GitHub",
-    value: "github.com/iBlazeX",
+    value: "iBlazeX",
     href: "https://github.com/iBlazeX",
     icon: GitBranch,
   },

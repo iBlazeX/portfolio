@@ -88,7 +88,7 @@ export function TransmissionModule() {
               />
               <div className="flex items-center justify-between pt-2">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
-                  Encrypted · direct to inbox
+                  Direct to inbox
                 </span>
                 <Button type="submit" variant="solid">
                   Transmit <Send className="h-3.5 w-3.5" />

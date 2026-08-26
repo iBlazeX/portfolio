@@ -27,7 +27,7 @@ export const PROJECTS: Project[] = [
       "A command-line shell built while exploring Rust and systems programming concepts.",
     stack: ["Rust", "Linux", "Systems Programming"],
     accent: "red",
-    status: "shipped",
+    status: "completed",
     links: [
     { label: "GitHub", href: "https://github.com/iBlazeX/shell-in-rust" },
   ],
@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
 
   accent: "red",
 
-  status: "shipped",
+  status: "completed",
 
   links: [
     {
@@ -92,7 +92,7 @@ export const PROJECTS: Project[] = [
 
   accent: "red",
 
-  status: "shipped",
+  status: "completed",
 
   links: [
     { label: "Demo",   href: "https://pico-etcher.vercel.app/"}
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
       "Designed and deployed a relational database solution using AWS cloud services.",
     stack: ["AWS", "SQL"],
     accent: "red",
-    status: "shipped",
+    status: "completed",
 	},
 	{
     slug: "personal-portfolio",
