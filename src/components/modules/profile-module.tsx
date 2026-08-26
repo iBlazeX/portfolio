@@ -24,10 +24,10 @@ export function ProfileModule() {
               {PROFILE.statusLabel}
             </StatusPill>
           </div>
-          <SectionTitle className="[&_h1]:leading-[0.96] sm:[&_h1]:leading-[0.86]">
+          <SectionTitle className="[&_h1]:leading-[0.96]">
             <span className="block sm:inline">{firstName}</span>{" "}
             <span className="block sm:inline">{lastName.join(" ")}</span>
-					</SectionTitle>
+          </SectionTitle>
 					<div className="mt-4 font-mono text-xs uppercase tracking-[0.3em] text-red">
             {PROFILE.role}
           </div>
