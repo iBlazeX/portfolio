@@ -16,7 +16,8 @@ export function ArsenalModule() {
       <div className="mx-auto max-w-6xl">
         <SectionTitle>Capabilities</SectionTitle>
         <p className="mt-4 max-w-xl text-secondary">
-          Operational modules — the technologies I reach for, grouped by how central they are to my work.
+					Operational modules
+					The technologies I reach for, grouped by how central they are to my work.
         </p>
 
         <div className="mt-9 grid gap-5 md:grid-cols-3">
