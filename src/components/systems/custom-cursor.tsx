@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useEffect, useState } from "react";
+import { motion, useMotionValue } from "framer-motion";
 
 /**
- * Premium cursor: a small dot that follows the pointer with a soft spring,
- * grows and locks onto interactive targets (magnetic), and expands on click.
+ * Premium cursor: a small dot that tracks the pointer precisely, while still
+ * growing on interactive targets and expanding on click.
  * Fully disabled on touch / coarse pointers.
  */
 export function CustomCursor() {
@@ -16,14 +16,11 @@ export function CustomCursor() {
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.6 });
-  const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.6 });
-  const rafTarget = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (!fine) return;
-    setEnabled(true);
+    const enableFrame = requestAnimationFrame(() => setEnabled(true));
     document.documentElement.classList.add("has-custom-cursor");
 
     const interactiveSel =
@@ -31,19 +28,12 @@ export function CustomCursor() {
 
     const onMove = (e: PointerEvent) => {
       const target = (e.target as HTMLElement)?.closest<HTMLElement>(interactiveSel);
-      rafTarget.current = target;
+      x.set(e.clientX);
+      y.set(e.clientY);
       if (target) {
-        const rect = target.getBoundingClientRect();
-        // magnetic: bias toward the element center
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        x.set(e.clientX + (cx - e.clientX) * 0.28);
-        y.set(e.clientY + (cy - e.clientY) * 0.28);
         setHovering(true);
         setLabel(target.getAttribute("data-cursor"));
       } else {
-        x.set(e.clientX);
-        y.set(e.clientY);
         setHovering(false);
         setLabel(null);
       }
@@ -55,6 +45,7 @@ export function CustomCursor() {
     window.addEventListener("pointerdown", onDown);
     window.addEventListener("pointerup", onUp);
     return () => {
+      cancelAnimationFrame(enableFrame);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerup", onUp);
@@ -68,22 +59,22 @@ export function CustomCursor() {
     <motion.div
       aria-hidden
       className="pointer-events-none fixed left-0 top-0 z-[9999] flex items-center justify-center"
-      style={{ x: sx, y: sy, translateX: "-50%", translateY: "-50%" }}
+      style={{ x, y, translateX: "-50%", translateY: "-50%" }}
     >
-      <motion.span
-        className="block rounded-full border"
-        animate={{
-          width: hovering ? 44 : pressed ? 10 : 18,
-          height: hovering ? 44 : pressed ? 10 : 18,
+      <span
+        className="relative block h-[18px] w-[18px] overflow-hidden rounded-full border transition-[transform,border-color] duration-150 ease-out"
+        style={{
+          transform: `scale(${hovering ? 2.44 : pressed ? 0.56 : 1})`,
           borderColor: hovering
             ? "color-mix(in oklab, var(--color-cyan) 80%, transparent)"
             : "color-mix(in oklab, var(--color-primary) 55%, transparent)",
-          backgroundColor: hovering
-            ? "color-mix(in oklab, var(--color-cyan) 10%, transparent)"
-            : "transparent",
         }}
-        transition={{ type: "spring", stiffness: 420, damping: 30 }}
-      />
+      >
+        <span
+          className="absolute inset-0 rounded-full transition-opacity duration-150"
+          style={{ background: "var(--color-cyan)", opacity: hovering ? 0.1 : 0 }}
+        />
+      </span>
       <span
         className="absolute rounded-full"
         style={{

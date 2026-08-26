@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useApp } from "@/lib/app-state";
+import { useSettings } from "@/lib/settings";
 import { stageVariants } from "@/lib/motion";
 import { ProfileModule } from "@/components/modules/profile-module";
 import { ArchiveModule } from "@/components/modules/archive-module";
@@ -22,7 +23,21 @@ const REGISTRY: Record<ModuleId, () => React.ReactElement> = {
 /** Renders exactly one module in the content stage, crossfading on switch. */
 export function ModuleStage() {
   const { activeModule, detail, closeDetail } = useApp();
-  const Active = REGISTRY[activeModule];
+  const { motionEnabled } = useSettings();
+  const [displayedModule, setDisplayedModule] = useState(activeModule);
+  const Active = REGISTRY[displayedModule];
+
+  // Keep the outgoing module in place until the slash has covered the content
+  // stage. The new module's own delayed enter animation then begins as the
+  // leading edge clears it, preventing any early content flash.
+  useEffect(() => {
+    if (activeModule === displayedModule) return;
+    const timer = window.setTimeout(
+      () => setDisplayedModule(activeModule),
+      motionEnabled ? 310 : 0,
+    );
+    return () => window.clearTimeout(timer);
+  }, [activeModule, displayedModule, motionEnabled]);
 
   // Esc closes any open detail overlay.
   useEffect(() => {
@@ -36,12 +51,10 @@ export function ModuleStage() {
 
   return (
     <main className="relative min-h-0 flex-1 overflow-hidden">
-      {/* Only the active module is mounted. The `key` remounts it on switch so
-          the enter animation (blur + rise) replays. There is no exit to wait
-          on — switching stays instant and reliable regardless of compositing,
-          and no modules can leak. */}
+      {/* Only the displayed module is mounted. It swaps after the wipe covers
+          the stage, then remounts to replay its entrance animation. */}
       <motion.div
-        key={activeModule}
+        key={displayedModule}
         variants={stageVariants}
         initial="initial"
         animate="enter"

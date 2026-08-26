@@ -51,7 +51,7 @@ export function BootEntry() {
         key="veil"
         className="fixed inset-0 z-[150] flex items-center justify-center bg-bg"
         initial={{ opacity: 1 }}
-        exit={{ opacity: 0, filter: "blur(8px)" }}
+        exit={{ opacity: 0 }}
         transition={{ duration: 0.6, ease: EASE.inOutQuart }}
       >
         {phase === "boot" ? (
@@ -118,28 +118,17 @@ function EntryScreen({ onEnter }: { onEnter: () => void }) {
 
       <span className="relative font-poster text-[clamp(3rem,11vw,8rem)] uppercase leading-[0.85] tracking-tight text-primary">
         <span className="text-glow-cyan">{PROFILE.appName}</span>
-        <motion.span
-          aria-hidden
-          className="absolute inset-0 -z-10 blur-2xl"
-          animate={{ opacity: [0.25, 0.45, 0.25] }}
-          transition={{ duration: 5, repeat: Infinity }}
-          style={{ color: "var(--color-red)" }}
-        >
-          {PROFILE.appName}
-        </motion.span>
       </span>
 
       <span className="mt-8 max-w-md text-sm text-secondary">{PROFILE.subtitle}</span>
 
-      <motion.span
+      <span
         className="mt-12 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.35em] text-secondary transition-colors group-hover:text-cyan"
-        animate={{ opacity: [1, 0.45, 1] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
       >
         <span className="text-cyan">▸▸</span>
         Press <Kbd>Enter</Kbd> to start
         <span className="text-cyan">◂◂</span>
-      </motion.span>
+      </span>
     </motion.button>
   );
 }

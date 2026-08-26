@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 
 const PROMPTS: { keys: string; label: string }[] = [
   { keys: "1–5", label: "Navigate" },
-  { keys: "⏎", label: "Select" },
   { keys: "Ctrl K", label: "Search" },
   { keys: "Esc", label: "Back" },
 ];

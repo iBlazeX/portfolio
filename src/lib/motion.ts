@@ -36,7 +36,7 @@ export const stageVariants: Variants = {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.4, ease: EASE.outExpo, delay: 0.22 },
+    transition: { duration: 0.4, ease: EASE.outExpo, delay: 0.08 },
   },
   exit: {
     opacity: 0,
