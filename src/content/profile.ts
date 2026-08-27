@@ -30,7 +30,7 @@ export const PROFILE = {
   },
   loadout: [
     { label: "Editor", value: "Zed" },
-    { label: "OS", value: "Zerolinux" },
+    { label: "OS", value: "Xerolinux" },
     { label: "Shell", value: "zsh" },
     { label: "Language", value: "Rust" },
   ],
