@@ -45,7 +45,8 @@ export function TransmissionModule() {
               <a
                 key={c.label}
                 href={c.href}
-                target={c.href.startsWith("http") ? "_blank" : undefined}
+                target={c.href.startsWith("mailto") ? undefined : "_blank"}
+                      download={c.href.startsWith("/") ? "" : undefined}
                 rel="noopener noreferrer"
                 data-cursor="Open"
                 className="group flex items-center gap-4 rounded-[var(--radius-card)] border border-line bg-surface/50 px-4 py-3 transition-colors hover:border-red/40"
@@ -54,7 +55,7 @@ export function TransmissionModule() {
                   <c.icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block font-mono text-[10px] uppercase tracking-widest text-muted">
+                  <span className="block font-mono text-xs text-muted">
                     {c.label}
                   </span>
                   <span className="block truncate text-sm text-primary">{c.value}</span>
@@ -87,7 +88,7 @@ export function TransmissionModule() {
                 required
               />
               <div className="flex items-center justify-between pt-2">
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                <span className="font-mono text-xs text-muted">
                   Direct to inbox
                 </span>
                 <Button type="submit" variant="solid">
@@ -110,7 +111,7 @@ export function TransmissionModule() {
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ duration: 0.35, ease: EASE.outExpo }}
                   >
-                    <span className="mb-4 grid h-14 w-14 place-items-center rounded-full border border-green/50 text-green glow-cyan">
+                    <span className="mb-4 grid h-14 w-14 place-items-center rounded-full border border-green/50 text-green">
                       <Check className="h-6 w-6" />
                     </span>
                     <p className="font-display text-lg text-primary">Draft opened</p>
@@ -130,7 +131,7 @@ export function TransmissionModule() {
         className="mx-auto mt-10 flex max-w-6xl items-center gap-3 text-muted"
       >
         <span className="h-px flex-1 bg-line" />
-        <span className="font-mono text-[10px] uppercase tracking-[0.35em]">
+        <span className="font-mono text-[10px] tracking-widest">
           {CONTACT.signoff}
         </span>
         <span className="h-px flex-1 bg-line" />

@@ -39,8 +39,8 @@ export function GameMenu() {
     <nav className="flex w-[84px] shrink-0 flex-col gap-1 py-6 md:w-[300px] md:py-8">
       {/* brand */}
       <div className="mb-6 hidden items-center gap-3 px-7 md:flex">
-        <span className="h-6 w-1 clip-slash bg-red" style={{ boxShadow: "0 0 12px var(--color-red)" }} />
-        <span className="font-poster text-xl tracking-[0.3em] text-primary">
+        <span className="h-6 w-1 clip-slash bg-red" />
+        <span className="font-poster text-xl tracking-wide text-primary">
           {PROFILE.codename}
         </span>
       </div>
@@ -106,7 +106,7 @@ export function GameMenu() {
                       gains italic + size + color only — layout box never moves. */}
                   <span
                     className={cn(
-                      "block font-poster uppercase leading-none tracking-wide transition-colors duration-[var(--dur-fast)]",
+                      "block font-poster uppercase leading-none transition-colors duration-[var(--dur-fast)]",
                       active
                         ? "text-3xl italic"
                         : "text-xl text-secondary group-hover:translate-x-0.5 group-hover:text-primary",
@@ -117,7 +117,7 @@ export function GameMenu() {
                   </span>
                   <span
                     className={cn(
-                      "block font-mono text-[10px] uppercase tracking-[0.3em] transition-colors",
+                      "block font-mono text-[10px] transition-colors",
                       active ? "text-red" : "text-muted",
                     )}
                   >

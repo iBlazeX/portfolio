@@ -2,24 +2,30 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://iblazex.com"),
   title: "Archive | iBlaze",
   description:
-    "The engineering archive of Shubham Kumar (iBlaze), a software engineer working across systems programming, cloud, robotics, and backend development.",
+    "The engineering archive of Shubham Kumar (iBlaze) — a third-year CS student building backend and systems software in Go and Rust, with a growing agentic-AI practice. Open to internships.",
   keywords: [
     "software engineer",
     "systems programming",
-    "cloud computing",
-    "robotics",
     "backend",
-    "Rust",
     "Go",
-    "ROS2",
+    "Rust",
+    "agentic AI",
+    "student portfolio",
+    "internship",
   ],
   authors: [{ name: "Shubham Kumar" }],
   openGraph: {
     title: "Archive - iBlaze",
     description: "A software-inspired interactive engineering archive.",
     type: "website",
+    images: ["/og-image.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -27,7 +33,7 @@ export const viewport: Viewport = {
   themeColor: "#0a0607",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
+  
 };
 
 export default function RootLayout({

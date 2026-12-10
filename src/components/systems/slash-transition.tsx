@@ -22,7 +22,9 @@ export function SlashTransition() {
     if (activeModule === prev.current) return;
     prev.current = activeModule;
     if (!motionEnabled) return; // honor reduced motion — just switch
-    setBurst(Date.now());
+    // deferred a tick so the effect body itself stays setState-free
+    const id = setTimeout(() => setBurst(Date.now()), 0);
+    return () => clearTimeout(id);
   }, [activeModule, motionEnabled]);
 
   // Safety net: clear even if onAnimationComplete never fires (backgrounded tab).

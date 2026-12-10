@@ -1,39 +1,40 @@
 import type { TechGroup, ToolkitSection } from "./types";
 
-
 export const TECH_GROUPS: TechGroup[] = [
   {
     id: "I",
     code: "MODULE 01",
-    title: "Interface",
-    description: "Creating responsive, intuitive interfaces when the project calls for them.",
-    primary: ["React", "TypeScript", "JavaScript"],
-    secondary: ["Reusable Components", "State Management", "Performance", "Accessibility"],
+    title: "Engineering",
+    description: "Backend services, APIs, and data layers.",
+    primary: ["Go", "Python", "Node.js"],
+    secondary: ["REST APIs", "Authentication", "JWT", "Agentic AI", "PostgreSQL"],
   },
   {
     id: "II",
     code: "MODULE 02",
-    title: "Engineering",
-    description: "Designing scalable backend services and cloud-native applications.",
-    primary: ["Go", "Java", "Python"],
-    secondary: ["API Development", "Backend Architecture", "Cloud Services", "Authentication"],
+    title: "Systems",
+    description: "Working closer to the operating system and low-level software.",
+    primary: ["Rust", "C", "C++"],
+    secondary: ["Memory Management", "Linux", "Automation", "Docker", "Docker Compose"],
   },
   {
     id: "III",
     code: "MODULE 03",
-    title: "Systems",
-    description: "Working closer to the operating system and low-level software.",
-    primary: ["C", "C++", "Rust"],
-    secondary: ["Memory Management", "Linux", "Low-Level Software", "Automation"],
+    title: "Agentic AI",
+    description: "Coding agents as a daily driver — with the coursework and projects to back it.",
+    primary: ["OpenCode", "Hermes", "MCP"],
+    secondary: ["Agent Harnesses", "Context Management", "Skills", "Subagents", "Feedback Loops"],
   },
 ];
 
 export const TOOLKIT: ToolkitSection[] = [
-  { label: "Languages", items: ["C", "C++", "Java", "Python", "Go", "JavaScript", "TypeScript", "Rust"] },
-  { label: "Frontend", items: ["React", "Tailwind CSS", "HTML5", "CSS3"] },
-  { label: "Backend", items: ["Go", "Node.js", "REST APIs"] },
-  { label: "Databases", items: ["Oracle SQL", "Firebase"] },
-  { label: "Cloud", items: ["AWS"] },
-  { label: "Systems", items: ["Linux", "ROS2", "Bash", "Zsh", "Docker", "Git"] },
-  { label: "Tools", items: ["Zed", "WSL", "GitHub", "Figma"] },
+  { label: "Languages", items: ["C", "C++", "Go", "Java", "Python", "Rust", "TypeScript"] },
+  { label: "Frontend", items: ["React", "HTML5", "CSS3"] },
+  { label: "Backend", items: ["Node.js", "REST APIs", "Authentication", "JWT", "Sessions & Cookies", "OAuth 2.0", "API Keys"] },
+  { label: "Databases", items: ["PostgreSQL", "SQLite", "sqlc", "Firebase"] },
+  { label: "Cloud", items: ["AWS", "Azure", "GCP"] },
+  { label: "Systems", items: ["Linux", "Docker", "Git", "Bash", "Zsh"] },
+  { label: "Agentic AI", items: ["OpenCode", "Hermes", "MCP", "Skills", "Subagents"] },
+  { label: "Domains", items: ["Backend", "Cloud", "Systems Programming", "Automation"] },
+  { label: "Tools", items: ["Zed", "WSL", "GitHub"] },
 ];

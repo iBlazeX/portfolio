@@ -30,7 +30,7 @@ export function ProjectCard({
         style={{ background: "var(--accent)" }}
       />
       <div className="mb-4 flex items-center justify-between">
-        <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+        <span className="font-mono text-xs text-muted">
           {project.category}
         </span>
         <span className="font-mono text-[10px] text-muted">{project.year}</span>
@@ -44,7 +44,7 @@ export function ProjectCard({
         {project.stack.length > 3 && <Tag>+{project.stack.length - 3}</Tag>}
       </div>
       <div
-        className="mt-4 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest opacity-0 transition-opacity group-hover:opacity-100"
+        className="mt-4 flex items-center gap-1.5 font-mono text-xs opacity-0 transition-opacity group-hover:opacity-100"
         style={{ color: "var(--accent)" }}
       >
         Inspect <ArrowUpRight className="h-3 w-3" />

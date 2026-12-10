@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight, FileDown, GraduationCap, Trophy } from "lucide-react";
 import { ModuleFrame } from "./module-frame";
 import { SectionTitle } from "@/components/ui/section-title";
 import { Panel } from "@/components/ui/panel";
@@ -28,14 +28,17 @@ export function ProfileModule() {
             <span className="block sm:inline">{firstName}</span>{" "}
             <span className="block sm:inline">{lastName.join(" ")}</span>
           </SectionTitle>
-					<div className="mt-4 font-mono text-xs uppercase tracking-[0.3em] text-red">
+					<div className="mt-4 font-mono text-sm text-red">
             {PROFILE.role}
           </div>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-secondary">
             {PROFILE.subtitle}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button variant="solid" onClick={() => setModule("archive")}>
+            <Button variant="solid" onClick={() => window.open("/resume.pdf", "_blank", "noopener")}>
+              View Résumé <FileDown className="h-3.5 w-3.5" />
+            </Button>
+            <Button onClick={() => setModule("archive")}>
               View Projects <ArrowRight className="h-3.5 w-3.5" />
             </Button>
             <Button onClick={() => setModule("transmission")}>Open Transmission</Button>
@@ -51,7 +54,7 @@ export function ProfileModule() {
               ))}
             </div>
             <div className="mt-6">
-              <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
+              <div className="mb-3 font-mono text-xs text-muted">
                 Interests
               </div>
               <div className="flex flex-wrap gap-2">
@@ -66,10 +69,10 @@ export function ProfileModule() {
 
       {/* Loadout strip */}
       <motion.div variants={riseItem} className="mx-auto mt-6 max-w-6xl">
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
           {PROFILE.loadout.map((s) => (
             <Panel key={s.label} className="p-5">
-              <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
+              <div className="font-mono text-xs text-muted">
                 {s.label}
               </div>
               <div className="mt-1 font-display text-xl font-semibold text-primary">
@@ -88,11 +91,30 @@ export function ProfileModule() {
           </span>
           <div className="min-w-0">
             <div className="text-sm font-medium text-primary">{PROFILE.education.degree}</div>
-            <div className="mt-0.5 font-mono text-[11px] uppercase tracking-widest text-muted">
-              {PROFILE.education.institution} · {PROFILE.education.duration}
+            <div className="mt-0.5 font-mono text-[11px] text-muted">
+              {PROFILE.education.institution}, {PROFILE.education.duration} — CGPA {PROFILE.education.cgpa}
             </div>
           </div>
         </Panel>
+
+      {/* Record of work — achievements & certifications */}
+      <motion.div variants={riseItem} className="mx-auto mt-6 max-w-6xl">
+        <Panel notch className="p-5">
+          <div className="mb-4 flex items-center gap-2 font-mono text-xs text-muted">
+            <Trophy className="h-3.5 w-3.5 text-red" /> Record of achievement
+          </div>
+          <ul className="space-y-2.5">
+            {PROFILE.achievements.map((a) => (
+              <li key={a.label} className="flex items-baseline justify-between gap-3 text-sm">
+                <span className="font-medium text-primary">{a.label}</span>
+                <span className="text-right text-secondary">{a.value}</span>
+              </li>
+            ))}
+          </ul>
+        </Panel>
+
+      </motion.div>
+
       </motion.div>
     </ModuleFrame>
   );

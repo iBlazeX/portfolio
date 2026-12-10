@@ -1,149 +1,106 @@
 import type { Project } from "./types";
 
+/** Mirrors the résumé exactly: three works, ranked by billing. */
 export const PROJECTS: Project[] = [
   {
-    slug: "ros2-diagnostics",
-    title: "ROS2 Diagnostic Monitoring System",
+    slug: "http-server-go",
+    title: "HTTP Server in Go",
     year: 2026,
-    category: "Systems",
-    summary: "Collect, publish, and visualize diagnostics across robotic systems.",
+    category: "Backend",
+    summary: "A dependency-free HTTP server serving eleven REST endpoints with full auth.",
     description:
-      "A ROS2-based diagnostic monitoring system for collecting, publishing, and visualizing diagnostics across robotic systems.",
-    stack: ["ROS2", "C++", "Linux"],
+      "An HTTP server written in Go with no external framework. It serves eleven REST endpoints — chirps CRUD, user auth with login, refresh and revoke, and admin metrics — backed by a PostgreSQL store via sqlc. Built to understand the net/http stack from first principles.",
+    stack: ["Go", "net/http", "REST", "PostgreSQL"],
     accent: "red",
-    status: "active",
-    links: [
-    { label: "GitHub", href: "https://github.com/iBlazeX/ros2-diagnostic-monitoring-framework" },
-
-  ],
+    status: "completed",
+    billing: 1,
+    metrics: [
+      { label: "Endpoints", value: "11" },
+      { label: "Auth", value: "login, refresh, revoke" },
+    ],
+    links: [{ label: "GitHub", href: "https://github.com/iBlazeX/http-server-go" }],
   },
   {
-    slug: "rust-shell",
-    title: "Rust Shell",
+    slug: "shell-in-rust",
+    title: "Shell in Rust",
     year: 2026,
     category: "Systems Programming",
-    summary: "A command-line shell built while exploring Rust.",
+    summary: "A command-line shell with twelve builtins and interactive execution.",
     description:
-      "A command-line shell built while exploring Rust and systems programming concepts.",
-    stack: ["Rust", "Linux", "Systems Programming"],
+      "A custom command shell written in Rust with twelve built-in commands (cd, cat, grep, which, history, and more) and interactive execution. Built while learning systems programming: parsing, process spawning, and the REPL loop underneath every terminal.",
+    stack: ["Rust", "CLI", "Systems Programming", "Parsing"],
     accent: "red",
     status: "completed",
-    links: [
-    { label: "GitHub", href: "https://github.com/iBlazeX/shell-in-rust" },
-  ],
-	},
-	{
-  slug: "fitform",
-
-  title: "FitForm",
-
-  year: 2025,
-
-  category: "AI / Computer Vision",
-
-  summary:
-    "An AI-powered fitness platform that performs real-time exercise detection, repetition counting, and form analysis using computer vision across web and mobile clients.",
-
-  description:
-    "FitForm is a full-stack fitness platform built around a Python computer vision service that detects exercises, counts repetitions, and evaluates form in real time. The system combines a MediaPipe and OpenCV inference pipeline with a Node.js backend, Firebase authentication and Firestore, a React web application, and a Flutter mobile app to deliver workout tracking, calorie estimation, user profiles, and workout history across multiple platforms.",
-
-    stack: [
-      "Python",
-      "OpenCV",
-      "Node.js",
-      "React",
-      "Firebase",
-      "Flutter"
-    ],
-
-  accent: "red",
-
-  status: "completed",
-
-  links: [
-    {
-      label: "GitHub",
-      href: "https://github.com/iBlazeX/FitForm"
-    }
-  ]
-	},
-	{
-  slug: "picoetcher",
-
-  title: "picoEtcher",
-
-  year: 2025,
-
-  category: "Industrial Systems",
-
-  summary:
-    "An industrial laser marking system that securely engraves GS1 DataMatrix codes onto railway components and provides mobile-based verification.",
-
-  description:
-    "picoEtcher is an end-to-end industrial traceability solution for railway components. The system generates GS1 DataMatrix codes, converts them into laser-ready patterns, and engraves them onto metal surfaces using Direct Part Marking (DPM). It leverages OPC UA for industrial communication and cryptographic signatures for secure, tamper-resistant identification. A companion React Native application built with Expo enables field operators to scan and verify etched DataMatrix codes directly from mobile devices.",
-
-  stack: [
-    "OPC UA",
-    "React Native",
-		"Expo",
-    "Python",
-    "GS1 DataMatrix"
-  ],
-
-  accent: "red",
-
-  status: "completed",
-
-  links: [
-    { label: "Demo",   href: "https://pico-etcher.vercel.app/"}
-  ]
-	},
-	{
-    slug: "aws-cloud-database",
-    title: "AWS Cloud Database Project",
+    billing: 2,
+    metrics: [{ label: "Builtins", value: "12" }],
+    links: [{ label: "GitHub", href: "https://github.com/iBlazeX/shell-in-rust" }],
+  },
+  {
+    slug: "poke-sim",
+    title: "Pokédex Simulator",
     year: 2026,
-    category: "Cloud",
-    summary: "A relational database solution designed and deployed on AWS.",
+    category: "Backend",
+    summary: "A Pokedex REPL fetching Pokémon data across all eight generations.",
     description:
-      "Designed and deployed a relational database solution using AWS cloud services.",
-    stack: ["AWS", "SQL"],
+      "A Pokémon simulator in Go that fetches Pokémon, moves, types, and encounters across all eight generations (I–VIII) from the PokéAPI, with a REPL interface and three automated tests. Built to practice HTTP clients, caching, and API design in Go.",
+    stack: ["Go", "HTTP", "REST APIs", "Testing"],
     accent: "red",
     status: "completed",
-	},
-	{
-    slug: "personal-portfolio",
-    title: "Personal Portfolio",
+    billing: 3,
+    metrics: [{ label: "Generations", value: "I – VIII" }],
+    links: [{ label: "GitHub", href: "https://github.com/iBlazeX/poke-sim" }],
+  },
+  {
+    slug: "ros2-rca-monitor",
+    title: "ROS 2 RCA Monitor",
     year: 2026,
-    category: "Software",
-    summary: "A software-inspired interactive engineering archive.",
+    category: "Systems Programming",
+    summary: "Diagnostic monitoring for ROS 2 with dynamic dependency graphs and temporal root-cause analysis.",
     description:
-      "A software-inspired interactive engineering archive built using Next.js, TypeScript, and Framer Motion.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    accent: "red",
-		status: "active",
-		links: [
-    {
-      label: "GitHub",
-      href: "https://github.com/iBlazeX/portfolio"
-    }
-  ]
+      "Runtime diagnostic monitoring for ROS 2 robotic systems: builds dynamic dependency graphs of the live node graph, performs temporal root-cause analysis over them, and detects missing publishers. Includes fault injection and an evaluation harness.",
+    stack: ["Python", "ROS 2", "Graphs", "Runtime Monitoring"],
+    accent: "cyan",
+    status: "completed",
+    billing: 4,
+    links: [{ label: "GitHub", href: "https://github.com/iBlazeX/ros2-dynamic-rca-monitor" }],
+  },
+  {
+    slug: "analog-mouse",
+    title: "Analog Mouse",
+    year: 2026,
+    category: "Systems Programming",
+    summary: "A Rust tool that remaps keyboard keys into an analog joystick.",
+    description:
+      "A keyboard-to-analog-joystick remapper written in Rust — turns discrete key presses into smooth, proportional analog input for games and simulators.",
+    stack: ["Rust", "CLI", "Input Devices"],
+    accent: "gold",
+    status: "completed",
+    billing: 5,
+    links: [{ label: "GitHub", href: "https://github.com/iBlazeX/analog-mouse" }],
+  },
+  {
+    slug: "llm-wiki",
+    title: "LLM Wiki",
+    year: 2026,
+    category: "Backend",
+    summary: "An interlinked knowledge base built for LLM agents to read and curate.",
+    description:
+      "A wiki designed for agents rather than humans: Python tooling that lets LLM agents search, read, and curate interlinked markdown knowledge, so what they learn persists across sessions.",
+    stack: ["Python", "Markdown", "LLM Agents"],
+    accent: "green",
+    status: "active",
+    billing: 6,
+    links: [{ label: "GitHub", href: "https://github.com/iBlazeX/llm-wiki" }],
   },
 ];
 
 export const PROJECT_CATEGORIES = [
   { id: "all", label: "All" },
-  { id: "Systems", label: "Systems" },
-  { id: "Cloud", label: "Cloud" },
-  { id: "Software", label: "Software" },
-  { id: "Systems Programming", label: "Systems Prog." },
+  { id: "Backend", label: "Backend" },
+  { id: "Systems Programming", label: "Systems Programming" },
 ] as const;
 
 export function getProject(slug: string) {
   return PROJECTS.find((p) => p.slug === slug);
 }
 
-/** Projects whose stack includes a given technology — powers the "Used in" hover. */
-export function projectsUsing(tech: string): string[] {
-  const t = tech.toLowerCase();
-  return PROJECTS.filter((p) => p.stack.some((s) => s.toLowerCase() === t)).map((p) => p.title);
-}

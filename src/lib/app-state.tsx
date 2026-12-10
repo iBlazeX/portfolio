@@ -4,7 +4,6 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
   useState,
   type Dispatch,
@@ -67,13 +66,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }),
     [phase, activeModule, setModule, detail, paletteOpen, cycleModule],
   );
-
-  // Advance from boot → entry after the boot sequence plays.
-  useEffect(() => {
-    if (phase !== "boot") return;
-    const t = setTimeout(() => setPhase("entry"), 2600);
-    return () => clearTimeout(t);
-  }, [phase]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

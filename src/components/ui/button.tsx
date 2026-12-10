@@ -13,12 +13,12 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const base =
   "relative inline-flex items-center justify-center gap-2 rounded-[var(--radius-card)] " +
-  "font-mono text-xs uppercase tracking-widest transition-all duration-[var(--dur-fast)] " +
+  "font-mono text-xs transition-colors duration-[var(--dur-fast)] " +
   "outline-none focus-visible:ring-2 focus-visible:ring-cyan/60 disabled:opacity-40 disabled:pointer-events-none";
 
 const variants: Record<Variant, string> = {
   solid:
-    "bg-cyan/10 text-cyan border border-cyan/40 hover:bg-cyan/20 hover:glow-cyan",
+    "bg-cyan/10 text-cyan border border-cyan/40 hover:bg-cyan/20",
   outline:
     "border border-line text-secondary hover:text-primary hover:border-secondary",
   ghost: "text-secondary hover:text-primary hover:bg-surface-2",

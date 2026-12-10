@@ -21,6 +21,7 @@ export interface ModuleDef {
 
 export interface Project {
   slug: string;
+  billing?: number; // résumé ranking
   title: string;
   year?: number;
   category: string;

@@ -33,11 +33,11 @@ export function HudHeader() {
         >
           <div className="flex items-center gap-2">
             <span className="h-4 w-6 clip-slash" style={{ background: "var(--accent)" }} />
-            <h1 className="font-poster text-2xl uppercase tracking-wide text-primary md:text-4xl">
+            <h1 className="font-poster text-2xl uppercase text-primary md:text-4xl">
               {mod.label}
             </h1>
           </div>
-          <p className="mt-0.5 truncate font-mono text-[11px] uppercase tracking-[0.25em] text-muted">
+          <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
             {mod.description}
           </p>
         </motion.div>
@@ -59,7 +59,7 @@ export function HudHeader() {
         </button>
         <span aria-hidden className="hidden h-6 w-px bg-line sm:block" />
         <div className="hidden flex-col items-end leading-none sm:flex">
-          <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-muted">
+          <span className="font-mono text-[10px] text-muted">
             Local
           </span>
           <Clock />

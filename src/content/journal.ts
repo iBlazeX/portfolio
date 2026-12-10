@@ -1,8 +1,5 @@
 import type { JournalPost } from "./types";
 
-export const BLOG_CATEGORIES = ["Systems", "Linux", "AWS", "Rust", "ROS2", "Programming"];
-
-/** Starter entries — placeholders to replace with real writing. */
 export const JOURNAL: JournalPost[] = [
   {
     slug: "getting-into-rust",

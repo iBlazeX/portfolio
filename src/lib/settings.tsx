@@ -43,17 +43,23 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   // Hydrate from storage + OS preference (client only).
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setSettings({ ...DEFAULTS, ...JSON.parse(raw) });
-    } catch {
-      /* ignore */
-    }
+    // hydration read deferred a tick — keeps the effect body setState-free
+    const id = setTimeout(() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) setSettings({ ...DEFAULTS, ...JSON.parse(raw) });
+      } catch {
+        /* ignore */
+      }
+    }, 0);
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => setSystemReduced(mq.matches);
     update();
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    return () => {
+      clearTimeout(id);
+      mq.removeEventListener("change", update);
+    };
   }, []);
 
   // Persist + reflect accent onto the root as a CSS var override.

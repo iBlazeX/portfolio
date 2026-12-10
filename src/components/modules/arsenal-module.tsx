@@ -16,8 +16,7 @@ export function ArsenalModule() {
       <div className="mx-auto max-w-6xl">
         <SectionTitle>Capabilities</SectionTitle>
         <p className="mt-4 max-w-xl text-secondary">
-					Operational modules
-					The technologies I reach for, grouped by how central they are to my work.
+The technologies I reach for, grouped by how central they are to my work.
         </p>
 
         <div className="mt-9 grid gap-5 md:grid-cols-3">
@@ -32,14 +31,14 @@ export function ArsenalModule() {
             <CornerTicks />
             <div className="mb-5 flex items-center gap-3">
               <span className="h-3 w-1.5 clip-slash bg-red" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
-                The Inventory · Full Toolkit
+              <span className="font-mono text-xs text-muted">
+                The inventory — full toolkit
               </span>
             </div>
             <div className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
               {TOOLKIT.map((section) => (
                 <div key={section.label}>
-                  <div className="mb-2 font-mono text-[9px] uppercase tracking-[0.3em] text-red">
+                  <div className="mb-2 font-mono text-xs text-red">
                     {section.label}
                   </div>
                   <div className="flex flex-wrap gap-1.5">
@@ -61,8 +60,8 @@ export function ArsenalModule() {
             <CornerTicks />
             <div className="mb-4 flex items-center gap-3">
               <span className="h-3 w-1.5 clip-slash bg-red" />
-              <span className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted">
-                In Training · Currently Learning
+              <span className="font-mono text-xs text-muted">
+                In training — currently learning
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -70,6 +69,41 @@ export function ArsenalModule() {
                 <Tag key={t} className="border-red/35 text-primary">
                   {t}
                 </Tag>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Verified coursework */}
+        <motion.div variants={riseItem} className="mt-5">
+          <div className="panel-surface clip-notch relative p-6">
+            <CornerTicks />
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-3 w-1.5 clip-slash bg-red" />
+              <span className="font-mono text-xs text-muted">
+                Certified Coursework —{" "}
+                <a
+                  href="https://www.boot.dev/u/iblaze"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-red transition-colors hover:text-primary"
+                >
+                  Boot.dev
+                </a>{" "}
+                · seven courses, ~138 hours
+              </span>
+            </div>
+            <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              {PROFILE.coursework.map((c) => (
+                <div key={c.course}>
+                  <div className="text-sm font-medium text-primary">
+                    {c.course}
+                    <span className="ml-2 font-mono text-[10px] text-muted">{c.hours}h</span>
+                  </div>
+                  <div className="mt-0.5 text-xs leading-relaxed text-secondary">
+                    {c.topics.join(" · ")}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
@@ -87,17 +121,17 @@ function ArsenalCard({ group }: { group: TechGroup }) {
       <div className="group panel-surface clip-notch relative h-full overflow-hidden transition-colors duration-[var(--dur-base)] hover:border-[color-mix(in_oklab,var(--color-red)_45%,transparent)]">
         {/* layered inner frame + brightening accents */}
         <div className="pointer-events-none absolute inset-[5px] border border-line/60 opacity-50 transition-opacity duration-[var(--dur-base)] group-hover:opacity-100" />
-        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-red/60 via-red/15 to-transparent transition-all duration-[var(--dur-base)] group-hover:from-red group-hover:via-red/40" />
+        <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-red/60 via-red/15 to-transparent transition-colors duration-[var(--dur-base)] group-hover:from-red group-hover:via-red/40" />
         <CornerTicks />
 
         {/* header */}
         <div className="relative border-b border-line px-5 pb-4 pt-5">
           <div className="flex items-start justify-between">
             <div>
-              <div className="font-mono text-[9px] uppercase tracking-[0.3em] text-muted">
+              <div className="font-mono text-[10px] text-muted">
                 {group.code}
               </div>
-              <h3 className="mt-1 font-poster text-2xl uppercase tracking-wide text-primary">
+              <h3 className="mt-1 font-poster text-2xl uppercase text-primary">
                 {group.title}
               </h3>
             </div>
@@ -126,7 +160,7 @@ function ChipRow({ label, tech, primary }: { label: string; tech: string[]; prim
     <div>
       <div
         className={cn(
-          "mb-2 font-mono text-[9px] uppercase tracking-[0.3em]",
+          "mb-2 font-mono text-xs",
           primary ? "text-red" : "text-muted",
         )}
       >

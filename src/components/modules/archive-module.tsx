@@ -50,7 +50,8 @@ export function ArchiveModule() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search…"
-              className="h-9 w-40 bg-transparent text-sm text-primary outline-none placeholder:text-muted"
+              aria-label="Search projects"
+              className="h-9 w-40 bg-transparent text-sm text-primary placeholder:text-muted focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-cyan/60"
             />
             {query && (
               <button onClick={() => setQuery("")} aria-label="Clear search">
@@ -70,7 +71,7 @@ export function ArchiveModule() {
                 setCat(c.id);
               }}
               className={cn(
-                "rounded-[var(--radius-pill)] border px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors",
+                "rounded-[var(--radius-pill)] border px-3.5 py-1.5 font-mono text-xs transition-colors",
                 cat === c.id
                   ? "border-cyan/50 bg-cyan/10 text-cyan"
                   : "border-line text-secondary hover:text-primary",
@@ -79,7 +80,7 @@ export function ArchiveModule() {
               {c.label}
             </button>
           ))}
-          <span className="ml-auto self-center font-mono text-[10px] uppercase tracking-widest text-muted">
+          <span className="ml-auto self-center font-mono text-xs text-muted">
             {filtered.length} / {PROJECTS.length}
           </span>
         </div>
@@ -128,13 +129,13 @@ export function ArchiveModule() {
             >
               <button
                 onClick={closeDetail}
-                className="mb-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted hover:text-secondary"
+                className="mb-6 flex items-center gap-2 font-mono text-xs text-muted hover:text-secondary"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> Back to archive
               </button>
               <div className="flex items-center gap-3">
                 <StatusPill accent={active.accent}>{active.status}</StatusPill>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                <span className="font-mono text-xs text-muted">
                   {active.category} · {active.year}
                 </span>
               </div>
@@ -155,7 +156,7 @@ export function ArchiveModule() {
                       >
                         {m.value}
                       </div>
-                      <div className="mt-1 font-mono text-[9px] uppercase tracking-widest text-muted">
+                      <div className="mt-1 font-mono text-xs text-muted">
                         {m.label}
                       </div>
                     </Panel>
@@ -164,7 +165,7 @@ export function ArchiveModule() {
               )}
 
               <div className="mt-8">
-                <div className="mb-3 font-mono text-[10px] uppercase tracking-widest text-muted">
+                <div className="mb-3 font-mono text-xs text-muted">
                   Stack
                 </div>
                 <div className="flex flex-wrap gap-2">

@@ -81,12 +81,11 @@ export function CustomCursor() {
           width: 4,
           height: 4,
           background: "var(--color-cyan)",
-          boxShadow: "0 0 8px var(--color-cyan)",
           opacity: hovering ? 0 : 1,
         }}
       />
       {label && (
-        <span className="absolute left-8 whitespace-nowrap font-mono text-[10px] uppercase tracking-widest text-cyan">
+        <span className="absolute left-8 whitespace-nowrap font-mono text-[10px] text-cyan">
           {label}
         </span>
       )}

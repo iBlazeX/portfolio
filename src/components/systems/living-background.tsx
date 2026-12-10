@@ -109,6 +109,9 @@ export function LivingBackground() {
       )}
 
       <style>{`
+        @media (prefers-reduced-motion: reduce) {
+          .bg-trail-particle, .bg-intersection-glint { animation: none; }
+        }
         @keyframes trail-fade {
           from { opacity: 0.68; transform: translate3d(-50%, -50%, 0) scale(1); }
           to { opacity: 0; transform: translate3d(calc(-50% + var(--trail-x)), calc(-50% + var(--trail-y)), 0) scale(0.2); }

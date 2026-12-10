@@ -9,7 +9,7 @@ import {
   ArrowUpRight,
   Volume2,
   VolumeX,
-  Sparkles,
+  Zap,
 } from "lucide-react";
 import { MODULES } from "@/content/modules";
 import { CHANNELS } from "@/content/links";
@@ -69,7 +69,7 @@ export function CommandPalette() {
           >
                 <Dialog.Title className="sr-only">Command palette</Dialog.Title>
                 <Command
-                  className="panel-surface overflow-hidden glow-cyan"
+                  className="panel-surface overflow-hidden"
                   loop
                 >
                   <div className="flex items-center gap-3 border-b border-line px-4">
@@ -77,7 +77,7 @@ export function CommandPalette() {
                     <Command.Input
                       autoFocus
                       placeholder="Search modules, projects, actions…"
-                      className="h-12 flex-1 bg-transparent text-sm text-primary outline-none placeholder:text-muted"
+                      className="h-12 flex-1 bg-transparent text-sm text-primary placeholder:text-muted focus-visible:outline focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-cyan/60"
                     />
                     <kbd className="font-mono text-[10px] text-muted">ESC</kbd>
                   </div>
@@ -116,7 +116,7 @@ export function CommandPalette() {
                           }
                           className="cmd-item"
                         >
-                          <Sparkles className="h-4 w-4 text-gold" />
+                          <Zap className="h-4 w-4 text-gold" />
                           <span>{p.title}</span>
                           <span className="ml-auto font-mono text-[10px] text-muted">
                             {p.year}

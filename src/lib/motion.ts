@@ -1,4 +1,4 @@
-import type { Transition, Variants } from "framer-motion";
+import type { Variants } from "framer-motion";
 
 /* ============================================================
    Motion tokens — mirror the CSS custom properties so JS and
@@ -16,13 +16,6 @@ export const DUR = {
   base: 0.32,
   slow: 0.56,
 } as const;
-
-export const springSoft: Transition = {
-  type: "spring",
-  stiffness: 320,
-  damping: 34,
-  mass: 0.9,
-};
 
 /* — Reusable variants ————————————————————————————— */
 

@@ -3,14 +3,14 @@ import { forwardRef, type InputHTMLAttributes, type TextareaHTMLAttributes } fro
 
 const control =
   "w-full rounded-[var(--radius-card)] border border-line bg-surface-2/60 px-4 py-3 " +
-  "text-sm text-primary placeholder:text-muted outline-none transition-colors " +
+  "text-sm text-primary placeholder:text-muted transition-colors " +
   "focus:border-cyan/60 focus:bg-surface-2";
 
 function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
     <label
       htmlFor={htmlFor}
-      className="mb-2 block font-mono text-[10px] uppercase tracking-widest text-secondary"
+      className="mb-2 block font-mono text-xs text-secondary"
     >
       {children}
     </label>

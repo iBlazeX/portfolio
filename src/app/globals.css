@@ -108,18 +108,7 @@
 
   .hairline { border: 1px solid var(--color-line); }
 
-  .glow-cyan {
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--color-cyan) 40%, transparent),
-      0 0 28px -6px color-mix(in oklab, var(--color-cyan) 50%, transparent);
-  }
-  .glow-gold {
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--color-gold) 40%, transparent),
-      0 0 28px -6px color-mix(in oklab, var(--color-gold) 50%, transparent);
-  }
-  .text-glow-cyan { text-shadow: 0 0 20px color-mix(in oklab, var(--color-cyan) 55%, transparent); }
-  .text-glow-gold { text-shadow: 0 0 20px color-mix(in oklab, var(--color-gold) 55%, transparent); }
+  .text-glow-cyan { text-shadow: 0 0 16px color-mix(in oklab, var(--color-cyan) 38%, transparent); }
 
   /* Diagonal "cut corner" clip — a restrained Persona-style edge */
   .clip-notch {
@@ -214,9 +203,7 @@
 .cmd-group [cmdk-group-heading] {
   padding: 10px 12px 6px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 11px;
   color: var(--color-muted);
 }
 .cmd-item {

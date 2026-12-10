@@ -46,7 +46,7 @@ export function JournalModule() {
             >
               <Panel className="flex flex-col gap-3 p-5 transition-colors hover:border-cyan/40 md:flex-row md:items-center md:justify-between">
                 <div className="min-w-0">
-                  <div className="mb-1.5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted">
+                  <div className="mb-1.5 flex items-center gap-3 font-mono text-xs text-muted">
                     <span>{formatDate(post.date)}</span>
                     <span className="flex items-center gap-1">
                       <Clock3 className="h-3 w-3" /> {post.readingMinutes} min
@@ -88,11 +88,11 @@ export function JournalModule() {
             >
               <button
                 onClick={closeDetail}
-                className="mb-6 flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-muted hover:text-secondary"
+                className="mb-6 flex items-center gap-2 font-mono text-xs text-muted hover:text-secondary"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> All notes
               </button>
-              <div className="mb-3 flex items-center gap-3 font-mono text-[10px] uppercase tracking-widest text-muted">
+              <div className="mb-3 flex items-center gap-3 font-mono text-xs text-muted">
                 <span>{formatDate(active.date)}</span>
                 <span>·</span>
                 <span>{active.readingMinutes} min read</span>

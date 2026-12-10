@@ -18,7 +18,7 @@ export function HudFooter() {
 
   return (
     <footer className="flex h-11 shrink-0 items-center justify-between gap-4 px-6 md:px-10">
-      <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest">
+      <div className="flex items-center gap-2 font-mono text-[10px]">
         <span
           className="clip-chip flex items-center gap-1.5 border px-2.5 py-1"
           style={{
@@ -33,7 +33,7 @@ export function HudFooter() {
           {PROFILE.status === "available" ? "Online" : PROFILE.status}
         </span>
         <span className="hidden text-muted sm:inline">
-          SECTOR <span className="text-secondary">{mod.glyph}</span>
+          Sector <span className="text-secondary">{mod.glyph}</span>
         </span>
       </div>
 
@@ -43,7 +43,7 @@ export function HudFooter() {
             key={p.keys}
             className={cn(
               "clip-chip flex items-center gap-1.5 border border-line bg-surface/50 px-2.5 py-1",
-              "font-mono text-[10px] uppercase tracking-widest",
+              "font-mono text-[10px]",
             )}
           >
             <span className="text-cyan">{p.keys}</span>

@@ -9,7 +9,7 @@ export function Tag({ children, className }: { children: ReactNode; className?: 
     <span
       className={cn(
         "inline-flex items-center rounded-[var(--radius-pill)] border border-line px-2.5 py-0.5",
-        "font-mono text-[10px] uppercase tracking-widest text-secondary",
+        "font-mono text-xs text-secondary",
         className,
       )}
     >
@@ -35,13 +35,13 @@ export function StatusPill({
       style={accentStyle(accent)}
       className={cn(
         "inline-flex items-center gap-2 rounded-[var(--radius-pill)] border px-3 py-1",
-        "font-mono text-[10px] uppercase tracking-widest",
+        "font-mono text-xs",
         className,
       )}
     >
       <span
-        className={cn("h-1.5 w-1.5 rounded-full", pulse && "animate-[pulse-ring_1.8s_ease-in-out_infinite]")}
-        style={{ background: "var(--accent)", boxShadow: "0 0 8px var(--accent)" }}
+        className={cn("h-1.5 w-1.5 rounded-full", pulse && "animate-[pulse-ring_1.8s_ease-in-out_infinite] motion-reduce:animate-none")}
+        style={{ background: "var(--accent)" }}
       />
       <span style={{ color: "var(--accent)" }}>{children}</span>
     </span>
