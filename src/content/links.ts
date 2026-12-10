@@ -1,7 +1,7 @@
 import { Mail, GitBranch, Contact, FileDown } from "lucide-react";
 
 export const CONTACT = {
-  email: "shubham@iblazex.com",
+  email: "me@iblazex.com",
   handle: "iBlaze",
   description:
     "Whether it's systems programming, agentic AI, cloud computing, or collaborating on interesting projects, feel free to reach out.",
@@ -11,8 +11,8 @@ export const CONTACT = {
 export const CHANNELS = [
   {
     label: "Email",
-    value: "shubham@iblazex.com",
-    href: "mailto:shubham@iblazex.com",
+    value: "me@iblazex.com",
+    href: "mailto:me@iblazex.com",
     icon: Mail,
     download: false,
   },
